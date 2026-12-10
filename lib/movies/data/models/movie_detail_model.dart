@@ -18,7 +18,7 @@ class MovieDetailModel extends MovieDetail {
         id: json["id"],
         overview: json["overview"],
         releaseDate: json["release_date"],
-        backdropPath: json["backdrop_path"],
+        backdropPath: json["backdrop_path"] as String? ?? '',
         runtime: json["runtime"],
         title: json["title"],
         voteAverage: json["vote_average"],

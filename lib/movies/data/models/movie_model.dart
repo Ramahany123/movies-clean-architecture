@@ -14,7 +14,7 @@ class MovieModel extends Movie {
   factory MovieModel.fromJson(Map<String, dynamic> json) => MovieModel(
     id: json["id"],
     title: json["title"],
-    backdropPath: json["backdrop_path"],
+    backdropPath: json["backdrop_path"] as String? ?? '',
     overview: json["overview"],
     voteAverage: (json["vote_average"] as num).toDouble(),
     releaseDate: json["release_date"],
