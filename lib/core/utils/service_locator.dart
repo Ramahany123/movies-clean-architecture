@@ -9,6 +9,7 @@ import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendati
 import 'package:clean_architecture/movies/domain/usecases/get_playing_now_movies_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_popular_movies_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_top_rated_movies_usecase.dart';
+import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movie_details_bloc.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movies_bloc.dart';
 import 'package:dio/dio.dart';
@@ -48,6 +49,7 @@ Future<void> setupServiceLocator() async {
   sl.registerLazySingleton(
     () => GetMovieRecommendationsUsecase(moviesRepo: sl()),
   );
+  sl.registerLazySingleton(() => SearchMoviesUsecase(moviesRepo: sl()));
 
   sl.registerFactory(
     () => MoviesBloc(
