@@ -8,13 +8,14 @@ import '../../../core/utils/result.dart';
 
 class SearchMoviesUsecase
     extends BaseUsecase<PaginatedMovies, SearchMoviesParameters> {
-  final MoviesRepo moviesRepo;
-  SearchMoviesUsecase({required this.moviesRepo});
+  final MoviesRepo _moviesRepo;
+  SearchMoviesUsecase({required MoviesRepo moviesRepo})
+    : _moviesRepo = moviesRepo;
   @override
   Future<Result<PaginatedMovies, Failure>> call(
     SearchMoviesParameters parameters,
   ) {
-    return moviesRepo.searchMovies(parameters);
+    return _moviesRepo.searchMovies(parameters);
   }
 }
 
