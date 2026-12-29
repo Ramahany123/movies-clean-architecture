@@ -12,11 +12,12 @@ import 'package:clean_architecture/movies/domain/usecases/get_top_rated_movies_u
 import 'package:clean_architecture/movies/presentation/controller/bloc/movie_details_bloc.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movies_bloc.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 
 final sl = GetIt.instance;
 
-Future<void> setupServiceLocator() async {
+Future<void> setupServiceLocator({required String tmdbReadToken}) async {
   final Dio dio = Dio(
     BaseOptions(
       baseUrl: ApiEndpoints.baseUrl,
@@ -25,8 +26,10 @@ Future<void> setupServiceLocator() async {
       receiveTimeout: const Duration(seconds: 60),
     ),
   );
-  dio.interceptors.add(ApiInterceptor());
-  dio.interceptors.add(LogInterceptor(responseBody: true, requestBody: true));
+  dio.interceptors.add(ApiInterceptor(token: tmdbReadToken));
+  if (kDebugMode) {
+    dio.interceptors.add(LogInterceptor(requestHeader: false));
+  }
   sl.registerLazySingleton<Dio>(() => dio);
 
   sl.registerLazySingleton<ApiService>(() => ApiService(sl<Dio>()));
