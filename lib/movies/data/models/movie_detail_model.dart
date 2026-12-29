@@ -16,12 +16,12 @@ class MovieDetailModel extends MovieDetail {
   factory MovieDetailModel.fromJson(Map<String, dynamic> json) =>
       MovieDetailModel(
         id: json["id"],
-        overview: json["overview"],
-        releaseDate: json["release_date"],
-        backdropPath: json["backdrop_path"],
-        runtime: json["runtime"],
+        overview: json["overview"] as String? ?? '',
+        releaseDate: json["release_date"] as String? ?? '',
+        backdropPath: json["backdrop_path"] as String? ?? '',
+        runtime: json["runtime"] as int? ?? 0,
         title: json["title"],
-        voteAverage: json["vote_average"],
+        voteAverage: (json["vote_average"] as num?)?.toDouble() ?? 0,
         genres: List<GenresModel>.from(
           json["genres"].map((g) => GenresModel.fromJson(g)),
         ),
