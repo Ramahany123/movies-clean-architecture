@@ -1,3 +1,4 @@
+import 'package:clean_architecture/core/routes/app_routes.dart';
 import 'package:clean_architecture/core/utils/service_locator.dart';
 import 'package:clean_architecture/movies/presentation/components/now_playing_component.dart';
 import 'package:clean_architecture/movies/presentation/components/popular_component.dart';
@@ -5,6 +6,7 @@ import 'package:clean_architecture/movies/presentation/components/top_rated_comp
 import 'package:clean_architecture/movies/presentation/controller/bloc/movies_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class MoviesScreen extends StatelessWidget {
@@ -18,6 +20,26 @@ class MoviesScreen extends StatelessWidget {
         ..add(GetPopularMoviesEvent())
         ..add(GetTopRatedMoviesEvent()),
       child: Scaffold(
+        extendBodyBehindAppBar: true,
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8.0),
+              child: IconButton(
+                tooltip: 'Search movies',
+                onPressed: () => context.pushNamed(AppRoutes.searchMovies),
+                icon: const Icon(Icons.search),
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.black45,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
         body: SingleChildScrollView(
           key: const Key('movieScrollView'),
           child: Column(

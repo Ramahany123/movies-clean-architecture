@@ -12,6 +12,7 @@ import 'package:clean_architecture/movies/domain/usecases/get_top_rated_movies_u
 import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movie_details_bloc.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movies_bloc.dart';
+import 'package:clean_architecture/movies/presentation/controller/bloc/search_movies_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -65,4 +66,6 @@ Future<void> setupServiceLocator() async {
       getMovieRecommendationsUsecase: sl(),
     ),
   );
+
+  sl.registerFactory(() => SearchMoviesBloc(searchMoviesUsecase: sl()));
 }
