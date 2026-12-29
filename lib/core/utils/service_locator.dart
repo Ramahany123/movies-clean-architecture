@@ -9,8 +9,10 @@ import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendati
 import 'package:clean_architecture/movies/domain/usecases/get_playing_now_movies_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_popular_movies_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_top_rated_movies_usecase.dart';
+import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movie_details_bloc.dart';
 import 'package:clean_architecture/movies/presentation/controller/bloc/movies_bloc.dart';
+import 'package:clean_architecture/movies/presentation/controller/bloc/search_movies_bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
@@ -51,6 +53,7 @@ Future<void> setupServiceLocator({required String tmdbReadToken}) async {
   sl.registerLazySingleton(
     () => GetMovieRecommendationsUsecase(moviesRepo: sl()),
   );
+  sl.registerLazySingleton(() => SearchMoviesUsecase(moviesRepo: sl()));
 
   sl.registerFactory(
     () => MoviesBloc(
@@ -66,4 +69,6 @@ Future<void> setupServiceLocator({required String tmdbReadToken}) async {
       getMovieRecommendationsUsecase: sl(),
     ),
   );
+
+  sl.registerFactory(() => SearchMoviesBloc(searchMoviesUsecase: sl()));
 }

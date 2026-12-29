@@ -4,10 +4,12 @@ import 'package:clean_architecture/core/utils/result.dart';
 import 'package:clean_architecture/movies/data/data_source/movie_remote_data_source.dart';
 import 'package:clean_architecture/movies/domain/entities/movie.dart';
 import 'package:clean_architecture/movies/domain/entities/movie_detail.dart';
+import 'package:clean_architecture/movies/domain/entities/paginated_movies.dart';
 import 'package:clean_architecture/movies/domain/entities/recommendations.dart';
 import 'package:clean_architecture/movies/domain/repository/movies_repo.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_movie_details_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendations_usecase.dart';
+import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 
 class MoviesRepoImpl extends MoviesRepo {
   final MovieRemoteDataSource _movieRemoteDataSource;
@@ -43,6 +45,15 @@ class MoviesRepoImpl extends MoviesRepo {
   ) {
     return _handleRequest(
       () => _movieRemoteDataSource.getMovieRecommendations(parameters),
+    );
+  }
+
+  @override
+  Future<Result<PaginatedMovies, Failure>> searchMovies(
+    SearchMoviesParameters parameters,
+  ) {
+    return _handleRequest(
+      () => _movieRemoteDataSource.searchMovies(parameters),
     );
   }
 }

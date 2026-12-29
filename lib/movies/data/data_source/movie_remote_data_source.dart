@@ -2,9 +2,11 @@ import 'package:clean_architecture/core/networking/api_endpoints.dart';
 import 'package:clean_architecture/core/networking/api_service.dart';
 import 'package:clean_architecture/movies/data/models/movie_detail_model.dart';
 import 'package:clean_architecture/movies/data/models/movie_model.dart';
+import 'package:clean_architecture/movies/data/models/paginated_movies_model.dart';
 import 'package:clean_architecture/movies/data/models/recommendations_model.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_movie_details_usecase.dart';
 import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendations_usecase.dart';
+import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 import 'package:dio/dio.dart';
 
 abstract class MovieRemoteDataSource {
@@ -15,6 +17,7 @@ abstract class MovieRemoteDataSource {
   Future<List<RecommendationsModel>> getMovieRecommendations(
     MovieRecommendationsParameters parameters,
   );
+  Future<PaginatedMoviesModel> searchMovies(SearchMoviesParameters parameters);
 }
 
 class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
@@ -69,5 +72,16 @@ class MovieRemoteDataSourceImpl implements MovieRemoteDataSource {
     return List.from(
       results.map((json) => RecommendationsModel.fromJson(json)),
     );
+  }
+
+  @override
+  Future<PaginatedMoviesModel> searchMovies(
+    SearchMoviesParameters parameters,
+  ) async {
+    final Response response = await _apiService.getRequest(
+      endpoint: ApiEndpoints.searchMovies,
+      queryParameters: {"query": parameters.query, "page": parameters.page},
+    );
+    return PaginatedMoviesModel.fromJson(response.data);
   }
 }

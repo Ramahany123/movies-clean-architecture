@@ -5,4 +5,5 @@ class ApiEndpoints {
   static const topRatedMovies = "movie/top_rated";
   static movieDetail(int movieId) => "movie/$movieId";
   static movieRecommendations(int movieId) => "movie/$movieId/recommendations";
+  static const searchMovies = "search/movie";
 }
