@@ -30,8 +30,13 @@ class ApiErrorHandler {
 
     final int statusCode = response.statusCode ?? 0;
 
-    final String apiMessage =
-        response.data?["status_message"] ?? "Server Error";
+    final data = response.data;
+
+    final message = data is Map ? data['status_message'] : null;
+
+    final apiMessage = message is String && message.trim().isNotEmpty
+        ? message
+        : 'Server error. Please try again.';
     switch (statusCode) {
       case 400:
       case 401:
@@ -43,7 +48,7 @@ class ApiErrorHandler {
       case 503:
         return const ServerFailure('Internal server error.');
       default:
-        return ServerFailure('Received invalid status code: $statusCode');
+        return const ServerFailure('Something went wrong. Please try again.');
     }
   }
 }
