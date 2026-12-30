@@ -4,9 +4,9 @@ import 'package:clean_architecture/movies/domain/entities/movie.dart';
 import 'package:clean_architecture/movies/domain/entities/movie_detail.dart';
 import 'package:clean_architecture/movies/domain/entities/paginated_movies.dart';
 import 'package:clean_architecture/movies/domain/entities/recommendations.dart';
-import 'package:clean_architecture/movies/domain/usecases/get_movie_details_usecase.dart';
-import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendations_usecase.dart';
-import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
+import 'package:clean_architecture/movies/domain/parameters/movie_details_parameters.dart';
+import 'package:clean_architecture/movies/domain/parameters/movie_recommendations_parameters.dart';
+import 'package:clean_architecture/movies/domain/parameters/search_movies_parameters.dart';
 
 abstract class MoviesRepo {
   Future<Result<List<Movie>, Failure>> getNowPlayingMovies();

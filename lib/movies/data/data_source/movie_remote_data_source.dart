@@ -4,9 +4,9 @@ import 'package:clean_architecture/movies/data/models/movie_detail_model.dart';
 import 'package:clean_architecture/movies/data/models/movie_model.dart';
 import 'package:clean_architecture/movies/data/models/paginated_movies_model.dart';
 import 'package:clean_architecture/movies/data/models/recommendations_model.dart';
-import 'package:clean_architecture/movies/domain/usecases/get_movie_details_usecase.dart';
-import 'package:clean_architecture/movies/domain/usecases/get_movie_recommendations_usecase.dart';
-import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
+import 'package:clean_architecture/movies/domain/parameters/movie_details_parameters.dart';
+import 'package:clean_architecture/movies/domain/parameters/movie_recommendations_parameters.dart';
+import 'package:clean_architecture/movies/domain/parameters/search_movies_parameters.dart';
 import 'package:dio/dio.dart';
 
 abstract class MovieRemoteDataSource {

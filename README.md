@@ -72,6 +72,7 @@ lib/
     │   └── repository/        # MoviesRepo implementation
     ├── domain/
     │   ├── entities/          # Domain data types
+    │   ├── parameters/        # Search, movie details, and recommendation inputs
     │   ├── repository/        # MoviesRepo contract
     │   └── usecases/          # Browse, details, recommendations, and search
     └── presentation/

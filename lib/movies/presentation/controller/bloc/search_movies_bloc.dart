@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:clean_architecture/core/utils/result.dart';
+import 'package:clean_architecture/movies/domain/parameters/search_movies_parameters.dart';
 import 'package:clean_architecture/movies/domain/usecases/search_movies_usecase.dart';
 import 'package:equatable/equatable.dart';
 
