@@ -73,6 +73,7 @@ class _SearchMoviesView extends StatelessWidget {
                               footer: _buildPaginationFooter(
                                 context,
                                 state.paginationStatus,
+                                canLoadMore: state.canLoadMore,
                                 failureMessage: state.paginationFailureMessage,
                               ),
                             ),
@@ -89,9 +90,21 @@ class _SearchMoviesView extends StatelessWidget {
   Widget? _buildPaginationFooter(
     BuildContext context,
     PaginationStatus status, {
+    required bool canLoadMore,
     String? failureMessage,
   }) {
+    final bloc = context.read<SearchMoviesBloc>();
+
     return switch (status) {
+      //To Handle if there is a lot of duplicate movies,
+      //so automatic loading doesn't fire alot
+      PaginationStatus.idle when canLoadMore => Center(
+        child: TextButton(
+          onPressed: () => bloc.add(const LoadMoreRequestedEvent()),
+          child: const Text('Load more'),
+        ),
+      ),
+
       PaginationStatus.idle => null,
 
       PaginationStatus.loading => const Padding(
@@ -110,9 +123,7 @@ class _SearchMoviesView extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             TextButton.icon(
-              onPressed: () => context.read<SearchMoviesBloc>().add(
-                const LoadMoreRetryRequestedEvent(),
-              ),
+              onPressed: () => bloc.add(const LoadMoreRetryRequestedEvent()),
               icon: const Icon(Icons.refresh),
               label: const Text('Retry'),
             ),
