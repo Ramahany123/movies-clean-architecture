@@ -63,7 +63,7 @@ final class SearchMoviesState extends Equatable {
       hasMore;
 
   /// Creates a state; defaults represent the initial state.
-  const SearchMoviesState({
+  SearchMoviesState({
     this.query = "",
     this.primaryStatus = PrimaryStatus.initial,
     this.message,
@@ -72,8 +72,8 @@ final class SearchMoviesState extends Equatable {
     this.currentPage = 0,
     this.totalPages = 0,
     this.totalResults = 0,
-    this.movies = const [],
-  });
+    List<Movie> movies = const [],
+  }) : movies = List<Movie>.unmodifiable(movies);
 
   /// Copies with replaced fields; omit a message to keep it, pass `null` to
   /// clear it.

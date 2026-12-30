@@ -19,7 +19,7 @@ class SearchMoviesBloc extends Bloc<SearchMoviesEvent, SearchMoviesState> {
   int _searchGeneration = 0;
   SearchMoviesBloc({required SearchMoviesUsecase searchMoviesUsecase})
     : _searchMoviesUsecase = searchMoviesUsecase,
-      super(const SearchMoviesState()) {
+      super(SearchMoviesState()) {
     on<SearchSubmittedEvent>(_onSearchSubmitted, transformer: restartable());
     on<SearchClearedEvent>(_onSearchCleared);
     on<SearchRetryRequestedEvent>(_onSearchRetry);
@@ -39,7 +39,7 @@ class SearchMoviesBloc extends Bloc<SearchMoviesEvent, SearchMoviesState> {
     // Invalidate the current search session.
     if (query.isEmpty) {
       ++_searchGeneration;
-      emit(const SearchMoviesState(message: 'Enter a movie title to search.'));
+      emit(SearchMoviesState(message: 'Enter a movie title to search.'));
       return;
     }
     // Start a new search session.
@@ -52,7 +52,7 @@ class SearchMoviesBloc extends Bloc<SearchMoviesEvent, SearchMoviesState> {
     Emitter<SearchMoviesState> emit,
   ) {
     _searchGeneration++;
-    emit(const SearchMoviesState());
+    emit(SearchMoviesState());
   }
 
   Future<void> _onSearchRetry(
